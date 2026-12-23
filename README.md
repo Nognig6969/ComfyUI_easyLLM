@@ -14,7 +14,7 @@ A ComfyUI node that manages its own private [Strata](https://github.com/Niko1221
 
 The model files are **not copied**. Keep them wherever they already live and paste that directory into the node.
 
-![easyLLM](Node.jpg)
+![easyLLM](node.jpg)
 
 ## Install
 
