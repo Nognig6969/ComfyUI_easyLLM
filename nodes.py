@@ -539,5 +539,23 @@ def _free_comfyui_memory():
     _say("Unloaded ComfyUI models; cached results are cleared when the workflow ends.")
 
 
-NODE_CLASS_MAPPINGS = {"EasyLLMNode": EasyLLMNode, "EasyLLMUnloadAll": EasyLLMUnloadAll}
-NODE_DISPLAY_NAME_MAPPINGS = {"EasyLLMNode": "easyLLM", "EasyLLMUnloadAll": "easyLLM Unload All"}
+class EasyLLMPassthrough:
+    """Stands in for a bypassed easyLLM node (swapped in by web/js/bypass_passthrough.js)."""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {"text": ("STRING", {"default": "", "multiline": True})}}
+
+    RETURN_TYPES = ("STRING", "STRING")
+    RETURN_NAMES = ("response", "reasoning")
+    FUNCTION = "passthrough"
+    CATEGORY = "LLM/easyLLM"
+
+    def passthrough(self, text):
+        return text, ""
+
+
+NODE_CLASS_MAPPINGS = {"EasyLLMNode": EasyLLMNode, "EasyLLMUnloadAll": EasyLLMUnloadAll,
+                       "EasyLLMPassthrough": EasyLLMPassthrough}
+NODE_DISPLAY_NAME_MAPPINGS = {"EasyLLMNode": "easyLLM", "EasyLLMUnloadAll": "easyLLM Unload All",
+                              "EasyLLMPassthrough": "easyLLM Passthrough (internal)"}
